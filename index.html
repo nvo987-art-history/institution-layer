@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080706">
+<meta name="description" content="NEXARIUM – NVO987 INSTITUTION LAYER. Culture Visuelle Moderne et Contemporaine.">
+
+<title>NEXARIUM – NVO987 INSTITUTION LAYER</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --black: #080706;
+    --gold: #c9a96e;
+    --gold-light: #f3dfb0;
+    --burgundy: #420d20;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at center, #19100e, #080706 75%);
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .13;
+    background-image:
+        linear-gradient(rgba(201,169,110,.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,110,.1) 1px, transparent 1px);
+    background-size: 85px 85px;
+}
+
+/* HEADER */
+
+header {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 65px 20px 35px;
+    animation: fadeDown 1.5s ease both;
+}
+
+.brand {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 600;
+    letter-spacing: .18em;
+    background: linear-gradient(
+        110deg,
+        #987342,
+        #f4dfaa,
+        #b58b4c,
+        #f8e6ba
+    );
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: goldFlow 8s linear infinite;
+}
+
+.brand-subtitle {
+    margin-top: 20px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 2vw, 21px);
+    letter-spacing: .38em;
+    color: rgba(201,169,110,.7);
+}
+
+/* NAVIGATION */
+
+nav {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(35px, 7vw, 100px);
+    padding: 35px 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    position: relative;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(17px, 2vw, 23px);
+    letter-spacing: .12em;
+    color: #d3b984;
+    text-decoration: none;
+    transition: .4s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--gold-light);
+    transform: translateX(-50%);
+    transition: .4s ease;
+}
+
+nav a:hover {
+    color: #fff0c8;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* MAIN */
+
+main {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 75px 30px 110px;
+}
+
+/* ARTWORK */
+
+.artwork {
+    position: relative;
+    isolation: isolate;
+    width: min(1250px, 100%);
+    min-height: 560px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #68182e,
+            #481021 55%,
+            #270812
+        );
+
+    border: 1px solid rgba(201,169,110,.55);
+
+    box-shadow:
+        0 0 100px rgba(100,10,40,.28),
+        inset 0 0 120px rgba(0,0,0,.4);
+
+    animation: artworkAppear 1.8s ease both;
+}
+
+/* GEOMETRY */
+
+.artwork::before {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border: 1px solid rgba(225,190,126,.4);
+    transform: rotate(45deg);
+    animation: rotateGeometry 35s linear infinite;
+}
+
+.artwork::after {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(225,190,126,.3);
+    transform: rotate(45deg);
+    animation: rotateReverse 28s linear infinite;
+}
+
+.circle {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 1px solid rgba(230,194,132,.35);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 5s ease-in-out infinite;
+}
+
+.circle::before,
+.circle::after {
+    content: "";
+    position: absolute;
+    inset: 25px;
+    border: 1px solid rgba(230,194,132,.25);
+    border-radius: 50%;
+}
+
+.circle::after {
+    inset: 50px;
+}
+
+.light {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: rgba(220,169,100,.13);
+    filter: blur(100px);
+    border-radius: 50%;
+    animation: lightMove 9s ease-in-out infinite alternate;
+}
+
+/* CENTRAL TYPOGRAPHY */
+
+.artwork-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 70px 25px;
+}
+
+.artwork-label {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(15px, 2vw, 21px);
+    letter-spacing: .5em;
+    color: rgba(240,213,167,.85);
+    margin-bottom: 45px;
+}
+
+.artwork h1 {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: clamp(75px, 12vw, 145px);
+    line-height: 1.2;
+    letter-spacing: .12em;
+    color: #edcf94;
+    text-shadow: 0 0 45px rgba(230,184,110,.3);
+}
+
+.artwork-description {
+    margin-top: 40px;
+    color: #e4c69a;
+    font-size: clamp(23px, 3.5vw, 39px);
+    font-weight: 500;
+    letter-spacing: .1em;
+    line-height: 1.4;
+}
+
+.artwork-line {
+    width: 130px;
+    height: 2px;
+    margin: 45px auto 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #e7c58c,
+        transparent
+    );
+}
+
+/* FOOTER */
+
+footer {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding: 50px 25px 45px;
+    border-top: 1px solid rgba(201,169,110,.3);
+    text-align: center;
+    background: rgba(0,0,0,.3);
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px 65px;
+    margin-bottom: 35px;
+}
+
+.footer-links a {
+    color: #d8bc88;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(23px, 3vw, 31px);
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: .05em;
+    transition: .3s ease;
+}
+
+.footer-links a:hover {
+    color: #fff0c8;
+    text-shadow: 0 0 18px rgba(201,169,110,.6);
+}
+
+.copyright {
+    color: rgba(201,169,110,.7);
+    font-size: clamp(17px, 2.2vw, 23px);
+    letter-spacing: .1em;
+    line-height: 1.7;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes artworkAppear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes goldFlow {
+    0% { background-position: 0% center; }
+    100% { background-position: 250% center; }
+}
+
+@keyframes rotateGeometry {
+    from { transform: rotate(45deg); }
+    to { transform: rotate(405deg); }
+}
+
+@keyframes rotateReverse {
+    from { transform: rotate(45deg); }
+    to { transform: rotate(-315deg); }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: .5;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.15);
+        opacity: 1;
+    }
+}
+
+@keyframes lightMove {
+    from { transform: translate(-100px, -50px); }
+    to { transform: translate(100px, 50px); }
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+
+    header {
+        padding-top: 50px;
+    }
+
+    .brand {
+        font-size: clamp(32px, 6vw, 48px);
+        letter-spacing: .1em;
+    }
+
+    .brand-subtitle {
+        font-size: 13px;
+        letter-spacing: .2em;
+    }
+
+    nav {
+        gap: 30px;
+        padding: 30px 15px;
+    }
+
+    nav a {
+        font-size: 18px;
+    }
+
+    main {
+        padding: 55px 20px 75px;
+    }
+
+    .artwork {
+        min-height: 470px;
+    }
+
+    .artwork h1 {
+        font-size: clamp(65px, 13vw, 100px);
+    }
+
+    .artwork-description {
+        font-size: 27px;
+    }
+
+    .footer-links a {
+        font-size: 25px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 38px 12px 25px;
+    }
+
+    .brand {
+        font-size: 29px;
+        letter-spacing: .07em;
+    }
+
+    .brand-subtitle {
+        font-size: 11px;
+        letter-spacing: .12em;
+    }
+
+    nav {
+        gap: 22px;
+        padding: 28px 12px;
+    }
+
+    nav a {
+        font-size: 15px;
+        letter-spacing: .05em;
+    }
+
+    main {
+        padding: 40px 12px 60px;
+    }
+
+    .artwork {
+        min-height: 400px;
+    }
+
+    .artwork-content {
+        padding: 45px 12px;
+    }
+
+    .artwork-label {
+        font-size: 12px;
+        letter-spacing: .2em;
+        margin-bottom: 35px;
+    }
+
+    .artwork h1 {
+        font-size: 66px;
+        letter-spacing: .04em;
+    }
+
+    .artwork-description {
+        font-size: 21px;
+        letter-spacing: .02em;
+        margin-top: 25px;
+    }
+
+    .artwork::before {
+        width: 250px;
+        height: 250px;
+    }
+
+    .artwork::after {
+        width: 190px;
+        height: 190px;
+    }
+
+    .circle {
+        width: 160px;
+        height: 160px;
+    }
+
+    footer {
+        padding: 38px 15px;
+    }
+
+    .footer-links {
+        gap: 20px;
+        flex-direction: column;
+    }
+
+    .footer-links a {
+        font-size: 25px;
+    }
+
+    .copyright {
+        font-size: 16px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+        NEXARIUM
+    </div>
+
+    <div class="brand-subtitle">
+        NVO987 INSTITUTION LAYER
+    </div>
+
+</header>
+
+<nav aria-label="Main navigation">
+
+    <a href="https://nvo987.fr/contact.html">
+        Contact
+    </a>
+
+    <a href="https://nvo987.fr/mentions-legales.html">
+        Mentions légales
+    </a>
+
+    <a href="https://nvo987.fr">
+        Association
+    </a>
+
+</nav>
+
+<main>
+
+    <section class="artwork">
+
+        <div class="light"></div>
+
+        <div class="circle"></div>
+
+        <div class="artwork-content">
+
+            <div class="artwork-label">
+                NEXARIUM · INSTITUTION
+            </div>
+
+            <h1>NVO987</h1>
+
+            <div class="artwork-description">
+                Culture Visuelle Moderne et Contemporaine
+            </div>
+
+            <div class="artwork-line"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <div class="footer-links">
+
+        <a href="mailto:contact@nvo987.fr">
+            contact@nvo987.fr
+        </a>
+
+        <a href="https://nvo987.us" target="_blank" rel="noopener noreferrer">
+            did:web:identity
+        </a>
+
+    </div>
+
+    <div class="copyright">
+        © NVO987 - Culture Visuelle Moderne et Contemporaine
+    </div>
+
+</footer>
+
+</body>
+</html>
