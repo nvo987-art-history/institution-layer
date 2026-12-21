@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080706">
+<meta name="theme-color" content="#18070d">
 <meta name="description" content="NEXARIUM – NVO987 INSTITUTION LAYER. Culture Visuelle Moderne et Contemporaine.">
 
 <title>NEXARIUM – NVO987 INSTITUTION LAYER</title>
@@ -14,10 +14,14 @@
 
 <style>
 
+/* =================================
+   GLOBAL SETTINGS
+================================= */
+
 :root {
-    --black: #080706;
-    --gold: #c9a96e;
-    --gold-light: #f3dfb0;
+    --black: #16060c;
+    --gold: #d7b779;
+    --gold-light: #ffedc5;
     --burgundy: #420d20;
 }
 
@@ -28,362 +32,714 @@
 }
 
 html {
+    width: 100%;
+    min-height: 100%;
     scroll-behavior: smooth;
 }
 
 body {
+    display: block !important;
+    position: relative;
+    width: 100%;
     min-height: 100vh;
+    overflow-x: hidden;
+
     background:
-        radial-gradient(ellipse at center, #19100e, #080706 75%);
+        radial-gradient(
+            ellipse at center,
+            #35101c 0%,
+            #1c080f 65%,
+            #0b0407 100%
+        );
+
     color: var(--gold);
     font-family: 'Cormorant Garamond', serif;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;
 }
+
+/* Background grid */
 
 body::before {
     content: "";
     position: fixed;
     inset: 0;
+    z-index: 0;
     pointer-events: none;
-    opacity: .13;
+
     background-image:
-        linear-gradient(rgba(201,169,110,.1) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201,169,110,.1) 1px, transparent 1px);
+        linear-gradient(
+            rgba(201,169,110,.07) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(201,169,110,.07) 1px,
+            transparent 1px
+        );
+
     background-size: 85px 85px;
 }
 
-/* HEADER */
+/* =================================
+   HEADER - ALWAYS VISIBLE
+================================= */
 
 header {
-    position: relative;
-    z-index: 3;
+
+    display: block !important;
+
+    position: relative !important;
+
+    z-index: 10;
+
+    width: 100%;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    transform: none !important;
+
+    animation: none !important;
+
     text-align: center;
+
     padding: 65px 20px 35px;
-    animation: fadeDown 1.5s ease both;
+
 }
 
 .brand {
+
     font-family: 'Cinzel', serif;
+
     font-size: clamp(35px, 5vw, 65px);
+
     font-weight: 600;
+
     letter-spacing: .18em;
-    background: linear-gradient(
-        110deg,
-        #987342,
-        #f4dfaa,
-        #b58b4c,
-        #f8e6ba
-    );
-    background-size: 250% auto;
+
+    background:
+        linear-gradient(
+            110deg,
+            #987342,
+            #f4dfaa,
+            #b58b4c,
+            #f8e6ba,
+            #987342
+        );
+
+    background-size: 300% auto;
+
     -webkit-background-clip: text;
+
     background-clip: text;
+
     color: transparent;
-    animation: goldFlow 8s linear infinite;
+
+    animation: goldFlow 9s linear infinite;
+
 }
 
 .brand-subtitle {
+
     margin-top: 20px;
+
     font-family: 'Cinzel', serif;
+
     font-size: clamp(14px, 2vw, 21px);
-    letter-spacing: .38em;
-    color: #f0d9aa;
+
+    letter-spacing: .30em;
+
+    line-height: 1.8;
+
+    color: #ffedc5;
+
 }
 
-/* NAVIGATION */
+/* =================================
+   NAVIGATION - ALWAYS VISIBLE
+================================= */
 
 nav {
-    position: relative;
-    z-index: 3;
-    display: flex;
+
+    display: flex !important;
+
+    position: relative !important;
+
+    z-index: 100;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    transform: none !important;
+
+    animation: none !important;
+
+    flex-direction: row;
+
     justify-content: center;
+
     align-items: center;
-    gap: clamp(35px, 7vw, 100px);
-    padding: 35px 20px;
+
     flex-wrap: wrap;
+
+    gap: 30px 65px;
+
+    width: 100%;
+
+    min-height: 105px;
+
+    padding: 30px 20px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(48,12,25,.95),
+            rgba(22,6,12,.98)
+        );
+
+    border-top: 1px solid rgba(215,183,121,.25);
+
+    border-bottom: 1px solid rgba(215,183,121,.4);
+
 }
 
 nav a {
-    position: relative;
-    font-family: 'Cinzel', serif;
-    font-size: clamp(17px, 2vw, 23px);
-    letter-spacing: .12em;
-    color: #f3dfb5;
-    text-decoration: none;
-    transition: .4s ease;
-}
 
-nav a::after {
-    content: "";
-    position: absolute;
-    bottom: -12px;
-    left: 50%;
-    width: 0;
-    height: 2px;
-    background: var(--gold-light);
-    transform: translateX(-50%);
-    transition: .4s ease;
+    display: inline-block !important;
+
+    position: relative;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    color: #ffedc5 !important;
+
+    font-family: 'Cinzel', serif;
+
+    font-size: clamp(17px, 2vw, 23px);
+
+    font-weight: 500;
+
+    letter-spacing: .08em;
+
+    line-height: 1.7;
+
+    text-decoration: none;
+
+    transition:
+        color .3s ease,
+        text-shadow .3s ease;
+
 }
 
 nav a:hover {
-    color: #fff8e9;
+
+    color: #ffffff !important;
+
+    text-shadow:
+        0 0 15px rgba(255,235,190,.7);
+
+}
+
+nav a::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -7px;
+
+    left: 50%;
+
+    width: 0;
+
+    height: 1px;
+
+    background: var(--gold-light);
+
+    transform: translateX(-50%);
+
+    transition: width .3s ease;
+
 }
 
 nav a:hover::after {
     width: 100%;
 }
 
-/* MAIN */
+/* =================================
+   MAIN CONTENT
+================================= */
 
 main {
+
+    display: block !important;
+
     position: relative;
+
     z-index: 2;
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 75px 30px 110px;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    width: 100%;
+
+    padding: 80px 30px 100px;
+
 }
 
-/* ARTWORK */
+/* =================================
+   ARTWORK
+================================= */
 
 .artwork {
+
     position: relative;
+
     isolation: isolate;
-    width: min(1250px, 100%);
-    min-height: 560px;
+
     display: flex;
+
     justify-content: center;
+
     align-items: center;
+
     overflow: hidden;
+
+    width: min(1250px, 100%);
+
+    min-height: 560px;
+
+    margin: 0 auto;
 
     background:
         radial-gradient(
             ellipse at center,
-            #68182e,
+            #68182e 0%,
             #481021 55%,
-            #270812
+            #270812 100%
         );
 
-    border: 1px solid rgba(201,169,110,.55);
+    border: 1px solid rgba(225,190,126,.65);
 
     box-shadow:
         0 0 100px rgba(100,10,40,.28),
         inset 0 0 120px rgba(0,0,0,.4);
 
-    animation: artworkAppear 1.8s ease both;
 }
 
-/* GEOMETRY */
+/* Geometry 1 */
 
 .artwork::before {
+
     content: "";
+
     position: absolute;
+
+    z-index: 0;
+
     width: 430px;
+
     height: 430px;
+
     border: 1px solid rgba(225,190,126,.4);
+
     transform: rotate(45deg);
+
     animation: rotateGeometry 35s linear infinite;
+
+    pointer-events: none;
+
 }
+
+/* Geometry 2 */
 
 .artwork::after {
+
     content: "";
+
     position: absolute;
+
+    z-index: 0;
+
     width: 330px;
+
     height: 330px;
+
     border: 1px solid rgba(225,190,126,.3);
+
     transform: rotate(45deg);
+
     animation: rotateReverse 28s linear infinite;
+
+    pointer-events: none;
+
 }
 
+/* Circle */
+
 .circle {
+
     position: absolute;
+
+    z-index: 1;
+
     width: 250px;
+
     height: 250px;
-    border: 1px solid rgba(230,194,132,.35);
+
+    border: 1px solid rgba(230,194,132,.45);
+
     border-radius: 50%;
+
     top: 50%;
+
     left: 50%;
+
     transform: translate(-50%, -50%);
+
     animation: pulse 5s ease-in-out infinite;
+
+    pointer-events: none;
+
 }
 
 .circle::before,
 .circle::after {
+
     content: "";
+
     position: absolute;
+
     inset: 25px;
-    border: 1px solid rgba(230,194,132,.25);
+
+    border: 1px solid rgba(230,194,132,.3);
+
     border-radius: 50%;
+
 }
 
 .circle::after {
     inset: 50px;
 }
 
+/* Light */
+
 .light {
+
     position: absolute;
+
+    z-index: 1;
+
     width: 350px;
+
     height: 350px;
-    background: rgba(220,169,100,.13);
+
+    background: rgba(220,169,100,.16);
+
     filter: blur(100px);
+
     border-radius: 50%;
+
     animation: lightMove 9s ease-in-out infinite alternate;
+
+    pointer-events: none;
+
 }
 
-/* CENTRAL TYPOGRAPHY */
+/* =================================
+   ARTWORK TYPOGRAPHY
+================================= */
 
 .artwork-content {
+
     position: relative;
-    z-index: 3;
+
+    z-index: 5;
+
+    width: 100%;
+
     text-align: center;
+
     padding: 70px 25px;
+
 }
 
 .artwork-label {
+
     font-family: 'Cinzel', serif;
+
     font-size: clamp(15px, 2vw, 21px);
-    letter-spacing: .5em;
-    color: rgba(240,213,167,.85);
+
+    letter-spacing: .4em;
+
+    line-height: 1.8;
+
+    color: #ffedc5;
+
     margin-bottom: 45px;
+
 }
 
 .artwork h1 {
+
     font-family: 'Cinzel', serif;
+
     font-weight: 600;
+
     font-size: clamp(75px, 12vw, 145px);
+
     line-height: 1.2;
+
     letter-spacing: .12em;
-    color: #edcf94;
-    text-shadow: 0 0 45px rgba(230,184,110,.3);
+
+    color: #ffdfaa;
+
+    text-shadow:
+        0 0 25px rgba(230,184,110,.25),
+        0 0 55px rgba(230,184,110,.2);
+
 }
 
 .artwork-description {
+
     margin-top: 40px;
-    color: #e4c69a;
+
+    color: #f0d7ac;
+
     font-size: clamp(23px, 3.5vw, 39px);
+
     font-weight: 500;
-    letter-spacing: .1em;
-    line-height: 1.4;
+
+    letter-spacing: .08em;
+
+    line-height: 1.5;
+
 }
 
 .artwork-line {
+
     width: 130px;
+
     height: 2px;
+
     margin: 45px auto 0;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #e7c58c,
-        transparent
-    );
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #ffedc5,
+            transparent
+        );
+
 }
 
-/* FOOTER */
+/* =================================
+   FOOTER - ALWAYS VISIBLE
+================================= */
 
 footer {
-    position: relative;
-    z-index: 3;
-    width: 100%;
+
+    display: block !important;
+
+    position: relative !important;
+
+    z-index: 100;
+
+    width: 100% !important;
+
+    min-height: 200px;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    transform: none !important;
+
+    animation: none !important;
+
     padding: 50px 25px 45px;
-    border-top: 1px solid rgba(201,169,110,.3);
+
+    margin: 0;
+
+    border-top: 1px solid rgba(215,183,121,.5);
+
     text-align: center;
-    background: rgba(0,0,0,.3);
+
+    background:
+        linear-gradient(
+            180deg,
+            #1c0710,
+            #090406
+        ) !important;
+
 }
 
+/* Footer links */
+
 .footer-links {
-    display: flex;
+
+    display: flex !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    flex-direction: row;
+
     justify-content: center;
+
     align-items: center;
+
     flex-wrap: wrap;
+
     gap: 25px 65px;
+
+    width: 100%;
+
     margin-bottom: 35px;
+
 }
 
 .footer-links a {
-    color: #d8bc88;
+
+    display: inline-block !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    color: #ffedc5 !important;
+
     font-family: 'Cormorant Garamond', serif;
+
     font-size: clamp(23px, 3vw, 31px);
-    font-weight: 500;
+
+    font-weight: 600;
+
     text-decoration: none;
+
     letter-spacing: .05em;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
     transition: .3s ease;
+
 }
 
 .footer-links a:hover {
-    color: #fff0c8;
-    text-shadow: 0 0 18px rgba(201,169,110,.6);
+
+    color: #ffffff !important;
+
+    text-shadow:
+        0 0 18px rgba(255,235,190,.6);
+
 }
+
+/* Copyright */
 
 .copyright {
-    color: rgba(201,169,110,.7);
+
+    display: block !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    color: #e4c58c !important;
+
+    font-family: 'Cormorant Garamond', serif;
+
     font-size: clamp(17px, 2.2vw, 23px);
-    letter-spacing: .1em;
-    line-height: 1.7;
+
+    letter-spacing: .07em;
+
+    line-height: 1.9;
+
+    text-align: center;
+
 }
 
-/* ANIMATIONS */
-
-@keyframes fadeDown {
-    from {
-        opacity: 0;
-        transform: translateY(-30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes artworkAppear {
-    from {
-        opacity: 0;
-        transform: translateY(40px) scale(.96);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
+/* =================================
+   ANIMATIONS
+================================= */
 
 @keyframes goldFlow {
-    0% { background-position: 0% center; }
-    100% { background-position: 250% center; }
+
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 300% center;
+    }
+
 }
 
 @keyframes rotateGeometry {
-    from { transform: rotate(45deg); }
-    to { transform: rotate(405deg); }
+
+    from {
+        transform: rotate(45deg);
+    }
+
+    to {
+        transform: rotate(405deg);
+    }
+
 }
 
 @keyframes rotateReverse {
-    from { transform: rotate(45deg); }
-    to { transform: rotate(-315deg); }
+
+    from {
+        transform: rotate(45deg);
+    }
+
+    to {
+        transform: rotate(-315deg);
+    }
+
 }
 
 @keyframes pulse {
+
     0%, 100% {
         transform: translate(-50%, -50%) scale(1);
         opacity: .5;
     }
+
     50% {
         transform: translate(-50%, -50%) scale(1.15);
         opacity: 1;
     }
+
 }
 
 @keyframes lightMove {
-    from { transform: translate(-100px, -50px); }
-    to { transform: translate(100px, 50px); }
+
+    from {
+        transform: translate(-100px,-50px);
+    }
+
+    to {
+        transform: translate(100px,50px);
+    }
+
 }
 
-/* TABLET */
+/* =================================
+   TABLET
+================================= */
 
 @media (max-width: 768px) {
 
     header {
-        padding-top: 50px;
+        padding: 50px 15px 30px;
     }
 
     .brand {
@@ -393,11 +749,11 @@ footer {
 
     .brand-subtitle {
         font-size: 13px;
-        letter-spacing: .2em;
+        letter-spacing: .17em;
     }
 
     nav {
-        gap: 30px;
+        gap: 25px 35px;
         padding: 30px 15px;
     }
 
@@ -421,12 +777,15 @@ footer {
         font-size: 27px;
     }
 
-    .footer-links a {
-        font-size: 25px;
+    footer {
+        padding: 45px 20px;
     }
+
 }
 
-/* MOBILE */
+/* =================================
+   MOBILE
+================================= */
 
 @media (max-width: 480px) {
 
@@ -441,21 +800,61 @@ footer {
 
     .brand-subtitle {
         font-size: 11px;
-        letter-spacing: .12em;
+        letter-spacing: .10em;
     }
 
+    /* Mobile navigation */
+
     nav {
-        gap: 22px;
+
+        display: flex !important;
+
+        visibility: visible !important;
+
+        opacity: 1 !important;
+
+        position: relative !important;
+
+        flex-direction: column !important;
+
+        justify-content: center;
+
+        align-items: center;
+
+        width: 100%;
+
+        min-height: 0;
+
+        height: auto;
+
         padding: 28px 12px;
+
+        gap: 20px;
+
+        transform: none !important;
+
+        animation: none !important;
+
     }
 
     nav a {
-        font-size: 15px;
+
+        display: inline-block !important;
+
+        visibility: visible !important;
+
+        opacity: 1 !important;
+
+        font-size: 17px;
+
+        text-align: center;
+
         letter-spacing: .05em;
+
     }
 
     main {
-        padding: 40px 12px 60px;
+        padding: 40px 12px 55px;
     }
 
     .artwork {
@@ -468,13 +867,13 @@ footer {
 
     .artwork-label {
         font-size: 12px;
-        letter-spacing: .2em;
+        letter-spacing: .16em;
         margin-bottom: 35px;
     }
 
     .artwork h1 {
-        font-size: 66px;
-        letter-spacing: .04em;
+        font-size: clamp(55px, 14vw, 66px);
+        letter-spacing: .035em;
     }
 
     .artwork-description {
@@ -498,40 +897,104 @@ footer {
         height: 160px;
     }
 
+    /* Mobile footer */
+
     footer {
+
+        display: block !important;
+
+        visibility: visible !important;
+
+        opacity: 1 !important;
+
+        position: relative !important;
+
+        width: 100% !important;
+
+        min-height: 200px;
+
         padding: 38px 15px;
+
+        margin: 0;
+
+        transform: none !important;
+
+        animation: none !important;
+
+        background: #100509 !important;
+
     }
 
     .footer-links {
+
+        display: flex !important;
+
+        visibility: visible !important;
+
+        opacity: 1 !important;
+
+        flex-direction: column !important;
+
+        justify-content: center;
+
+        align-items: center;
+
         gap: 20px;
-        flex-direction: column;
+
+        margin-bottom: 30px;
+
     }
 
     .footer-links a {
-        font-size: 25px;
+
+        display: inline-block !important;
+
+        visibility: visible !important;
+
+        opacity: 1 !important;
+
+        font-size: 24px;
+
+        text-align: center;
+
     }
 
     .copyright {
         font-size: 16px;
+        letter-spacing: .035em;
+        line-height: 1.8;
     }
+
 }
 
-/* REDUCED MOTION */
+/* =================================
+   REDUCED MOTION
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
+
+    .brand,
+    .artwork::before,
+    .artwork::after,
+    .circle,
+    .light {
+
+        animation: none !important;
+
     }
+
+    html {
+        scroll-behavior: auto;
+    }
+
 }
 
 </style>
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header>
 
@@ -544,6 +1007,9 @@ footer {
     </div>
 
 </header>
+
+
+<!-- NAVIGATION -->
 
 <nav aria-label="Main navigation">
 
@@ -561,6 +1027,9 @@ footer {
 
 </nav>
 
+
+<!-- MAIN CONTENT -->
+
 <main>
 
     <section class="artwork">
@@ -575,7 +1044,9 @@ footer {
                 NEXARIUM · INSTITUTION
             </div>
 
-            <h1>NVO987</h1>
+            <h1>
+                NVO987
+            </h1>
 
             <div class="artwork-description">
                 Culture Visuelle Moderne et Contemporaine
@@ -589,6 +1060,9 @@ footer {
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer>
 
     <div class="footer-links">
@@ -597,8 +1071,12 @@ footer {
             contact@nvo987.fr
         </a>
 
-        <a href="https://identity.nvo987.us" target="_blank" rel="noopener noreferrer">
-            did:web:identity
+        <a
+            href="https://identity.nvo987.us"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            did:web:identity.nvo987.us
         </a>
 
     </div>
